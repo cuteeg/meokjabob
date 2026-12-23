@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>밥먹자 | 직장인을 위한 프리미엄 김밥 &amp; 샌드위치</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- 상단 오방색 띠 -->
+  <div class="obang-bar" aria-hidden="true">
+    <span class="ob-blue"></span>
+    <span class="ob-red"></span>
+    <span class="ob-yellow"></span>
+    <span class="ob-white"></span>
+    <span class="ob-black"></span>
+  </div>
+
+  <!-- 헤더 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="밥먹자 홈">
+        <span class="logo-badge">밥</span>
+        <div class="logo-text">
+          <strong>밥먹자</strong>
+          <small>오피스 김밥 &amp; 샌드위치</small>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li><a href="#menu-section">메뉴 보기</a></li>
+          <li><a href="#grade-section">회원 등급·혜택</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-area" class="auth-area"></div>
+        <button type="button" id="cart-btn" class="btn btn-yellow cart-btn" aria-label="장바구니 열기">
+          장바구니 <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main>
+    <!-- 히어로 슬라이드 섹션 (6초 간격 4장 교차) -->
+    <section class="hero-section" aria-label="대표 프로모션 슬라이드">
+      <div class="hero-slider">
+        <div id="hero-track" class="hero-track">
+          <div class="hero-slide">
+            <img src="./img/slide1.png" alt="오방색의 건강한 균형, 직장인 점심은 밥먹자">
+          </div>
+          <div class="hero-slide">
+            <img src="./img/slide2.png" alt="매일 아침 정성껏 마는 프리미엄 오방색 김밥">
+          </div>
+          <div class="hero-slide">
+            <img src="./img/slide3.png" alt="오후 회의까지 든든한 수제 크루아상 &amp; 클럽 샌드위치">
+          </div>
+          <div class="hero-slide">
+            <img src="./img/slide4.png" alt="신규 가입 즉시 3,000P 지급 및 등급별 최대 7% 적립">
+          </div>
+        </div>
+        <button type="button" id="hero-prev" class="slider-btn prev" aria-label="이전 슬라이드">&#10094;</button>
+        <button type="button" id="hero-next" class="slider-btn next" aria-label="다음 슬라이드">&#10095;</button>
+        <div id="hero-dots" class="slider-dots" role="tablist" aria-label="슬라이드 선택"></div>
+      </div>
+    </section>
+
+    <!-- 상품 목록 · 검색 · 분류 필터 섹션 -->
+    <section id="menu-section" class="menu-section container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">오늘의 오피스 메뉴</h1>
+          <p class="section-desc">바쁜 점심시간, 영양과 맛을 모두 챙긴 김밥과 샌드위치</p>
+        </div>
+        <div class="search-box">
+          <label for="search-input" class="sr-only">상품 검색</label>
+          <input type="search" id="search-input" placeholder="김밥, 샌드위치, 세트 검색..." autocomplete="off">
+        </div>
+      </div>
+
+      <div id="category-filters" class="category-filters" role="group" aria-label="상품 분류 필터"></div>
+
+      <p id="product-count" class="product-count"></p>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- 회원 등급 & 포인트 안내 섹션 -->
+    <section id="grade-section" class="grade-section">
+      <div class="container">
+        <h2 class="section-title">밥먹자 직장인 멤버십 혜택</h2>
+        <p class="section-desc">회원가입 즉시 <strong>3,000P</strong> 지급! 누적 구매 금액에 따라 최대 <strong>7%</strong> 적립됩니다.</p>
+        <div id="grade-cards" class="grade-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>밥먹자</strong>
+        <p>사무실 근무자를 위한 프리미엄 김밥 &amp; 수제 샌드위치 전문 쇼핑몰</p>
+      </div>
+      <div class="footer-info">
+        <p>운영시간: 평일 07:30 ~ 19:00 (주말·공휴일 휴무)</p>
+        <p>고객센터: 02-1234-5678 | 이메일: help@bobmeokja.kr</p>
+        <p class="copyright">&copy; 2026 밥먹자. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 공통 모달 배경 -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <!-- 1. 상품 상세 모달 -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-header">
+      <h2 id="detail-title">상품 상세</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+    </div>
+    <div id="detail-content" class="modal-body"></div>
+  </div>
+
+  <!-- 2. 로그인 / 회원가입 모달 -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-header">
+      <h2 id="auth-title">로그인</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab active">로그인</button>
+        <button type="button" id="tab-signup" class="auth-tab">회원가입 (3,000P 증정)</button>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="form-group">
+          <label for="login-id">아이디</label>
+          <input type="text" id="login-id" required placeholder="아이디를 입력하세요">
+        </div>
+        <div class="form-group">
+          <label for="login-pw">비밀번호</label>
+          <input type="password" id="login-pw" required placeholder="비밀번호를 입력하세요">
+        </div>
+        <button type="submit" class="btn btn-black btn-full">로그인</button>
+      </form>
+
+      <form id="signup-form" class="form-stack hidden">
+        <div class="signup-banner">신규 가입 시 <strong>3,000P</strong>가 즉시 적립됩니다!</div>
+        <div class="form-group">
+          <label for="signup-name">이름 (닉네임)</label>
+          <input type="text" id="signup-name" required placeholder="예: 김대리">
+        </div>
+        <div class="form-group">
+          <label for="signup-id">아이디</label>
+          <input type="text" id="signup-id" required placeholder="영문/숫자 4자 이상">
+        </div>
+        <div class="form-group">
+          <label for="signup-pw">비밀번호</label>
+          <input type="password" id="signup-pw" required placeholder="4자 이상 입력">
+        </div>
+        <button type="submit" class="btn btn-yellow btn-full">가입하고 3,000P 받기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 장바구니 모달 -->
+  <div id="cart-modal" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="modal-header">
+      <h2 id="cart-title">장바구니</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>상품 합계</span>
+          <strong id="cart-total">0원</strong>
+        </div>
+        <div class="summary-row sub">
+          <span>예상 적립 포인트</span>
+          <span id="cart-expected-point">0P</span>
+        </div>
+      </div>
+      <button type="button" id="open-checkout-btn" class="btn btn-red btn-full">체험 결제 진행하기</button>
+    </div>
+  </div>
+
+  <!-- 4. 체험 결제 모달 -->
+  <div id="checkout-modal" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-header">
+      <h2 id="checkout-title">체험 결제 (실제 결제 없음)</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="notice-box">본 결제는 교육용 체험 결제이며, 실제 금액이 청구되지 않고 주문 내역과 포인트만 반영됩니다.</p>
+      <div id="checkout-summary" class="checkout-summary"></div>
+      <form id="checkout-form" class="form-stack">
+        <div class="form-group">
+          <label for="order-receiver">수령인</label>
+          <input type="text" id="order-receiver" required placeholder="받으실 분 성함">
+        </div>
+        <div class="form-group">
+          <label for="order-address">배달 사무실 주소</label>
+          <input type="text" id="order-address" required placeholder="예: 테헤란로 123 오피스타워 8층">
+        </div>
+        <div class="form-group">
+          <label for="use-point-input">포인트 사용 (<span id="available-point-text">보유 0P</span>)</label>
+          <input type="number" id="use-point-input" min="0" step="1" value="0">
+        </div>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>최종 체험 결제 금액</span>
+            <strong id="final-pay-amount">0원</strong>
+          </div>
+          <div class="summary-row sub">
+            <span>이번 주문 적립 예정</span>
+            <span id="checkout-expected-point">0P</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-blue btn-full">체험 결제 완료하기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. 마이페이지 모달 -->
+  <div id="mypage-modal" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="mypage-title">
+    <div class="modal-header">
+      <h2 id="mypage-title">마이페이지</h2>
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="mypage-info" class="mypage-info"></div>
+      <h3 class="sub-heading">주문 내역</h3>
+      <div id="mypage-orders" class="mypage-orders"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
